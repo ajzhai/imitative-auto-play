@@ -1,0 +1,28 @@
+# Collect auto-play with iap_mug_h4: 192 episodes x 5 min (9000 steps at 30 Hz),
+# each reset to a recorded human-play state. Writes <dst_root>/<task_name>/<task_name>.h5
+# (the released copy of this dataset is data/converted_h5/auto_mug_2h).
+#     MUJOCO_GL=egl python -m sim.collect_auto_play --config <this file>
+
+bc_checkpoint: checkpoints/policy/iap_mug_h4.pt
+rerendered_root: data/rerendered
+mixture_config: configs/data/mug_h4.yaml
+camera_map:
+  top_camera: top
+  left_wrist_camera: left
+  right_wrist_camera: right
+num_workers: 6
+num_episodes: 192
+n_goals: 1
+max_control_steps: 9000
+n_exec: 15
+num_inference_steps: 16
+image_size: 224
+jpeg_quality: 95
+render_height: 480
+render_width: 640
+num_viz_episodes: 3
+mp4_fps: 30
+seed: 0
+task_name: auto_mug_2h
+dst_root: work_dirs/auto_play
+device: cuda

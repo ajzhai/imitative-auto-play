@@ -1,0 +1,23 @@
+# DC-AE fine-tuning data (both wrist cameras, all three sim environments). Used by autoencoder/train.py --data-dir.
+# Released checkpoint: checkpoints/autoencoder/sim_wrist.pt
+
+cameras: [left_wrist_camera, right_wrist_camera]
+files:
+- path: data/converted_h5/sim_play_tasks_202609_iclr1/single_bottle_play_non_prehensile.h5
+  prob: 0.167
+  val_episodes: 10
+- path: data/converted_h5/sim_play_tasks_202609_iclr1/single_bottle_play_prehensile.h5
+  prob: 0.167
+  val_episodes: 2
+- path: data/converted_h5/sim_play_tasks_202609_iclr1/single_mug_play_non_prehensile.h5
+  prob: 0.167
+  val_episodes: 10
+- path: data/converted_h5/sim_play_tasks_202609_iclr1/single_mug_play_prehensile.h5
+  prob: 0.167
+  val_episodes: 10
+- path: data/converted_h5/sim_play_tasks_202609_iclr1/single_sweep_play_non_prehensile.h5
+  prob: 0.167
+  val_episodes: 10
+- path: data/converted_h5/sim_play_tasks_202609_iclr1/single_sweep_play_prehensile.h5
+  prob: 0.167
+  val_episodes: 2

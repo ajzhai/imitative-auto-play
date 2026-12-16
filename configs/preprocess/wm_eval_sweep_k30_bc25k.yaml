@@ -1,0 +1,16 @@
+# Encode data/wm_eval/wm_eval_sweep_k30_bc25k/wm_eval_sweep_k30_bc25k.h5 into per-camera DC-AE latents.
+#     python -m data_prep.preprocess_latents --config <this file>
+
+source: data/wm_eval/wm_eval_sweep_k30_bc25k/wm_eval_sweep_k30_bc25k.h5
+output: data/wm_eval/wm_eval_sweep_k30_bc25k/latents_iclr1_dcae
+image_size: 224
+batch_size: 64
+num_workers: 16
+device: cuda
+cameras:
+  top_camera:
+    checkpoint: checkpoints/autoencoder/sim_top.pt
+  left_wrist_camera:
+    checkpoint: checkpoints/autoencoder/sim_wrist.pt
+  right_wrist_camera:
+    checkpoint: checkpoints/autoencoder/sim_wrist.pt

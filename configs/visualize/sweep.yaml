@@ -1,0 +1,17 @@
+# Qualitative world-model predictions on task-policy rollouts (Figs. 3 and 7).
+#     python -m world_model.visualize --config <this file> \
+#         --wm-checkpoint checkpoints/world_model/sweep_h2.pt --output-dir work_dirs/visualize/sweep_h2
+# writes seq_XX.png/mp4 for num_sequences clips; visualize_paper then renders paper strips
+# for the chosen clips (--seq XX).
+
+wm_checkpoint: checkpoints/world_model/sweep_h2.pt
+latents_dir: data/wm_eval/wm_eval_sweep_k30_bc25k/latents_iclr1_dcae
+num_sequences: 20
+prediction_horizon: 30
+dyn_infer_steps: 4
+noise_context_at_inference: false
+stabilization_level: 5
+fps: 4
+output_dir: work_dirs/visualize/sweep_h2
+seed: 0
+device: cuda

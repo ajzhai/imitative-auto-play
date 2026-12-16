@@ -1,0 +1,26 @@
+# Prediction quality on held-out auto-play (Table 1): 500 30-step clips from the val split.
+# Pass the world model to score on the command line, e.g.
+#     python -m world_model.evaluate --config <this file> \
+#         --wm-checkpoint checkpoints/world_model/bottle_h2.pt --output-dir work_dirs/eval/auto_play/bottle_h2
+
+wm_checkpoint: checkpoints/world_model/bottle_h2.pt
+mixture_config: configs/data/bottle_auto.yaml
+split: val
+horizon: 30
+num_clips: 500
+min_proprio_delta: 0.1
+clip_seed: 0
+samples_per_pair: 1
+dyn_infer_steps: 4
+stabilization_level: 5
+noise_context_at_inference: false
+lpips_net: vgg
+batch_size: 8
+metric_chunk: 64
+compute_fid: true
+compute_fvd: true
+fvd_i3d_path: checkpoints/i3d_torchscript.pt
+fvd_clip_chunk: 4
+seed: 0
+output_dir: work_dirs/eval/auto_play/bottle_h2
+device: cuda

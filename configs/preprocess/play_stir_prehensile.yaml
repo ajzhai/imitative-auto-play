@@ -1,0 +1,14 @@
+# Encode data/converted_h5/play_stir_prehensile/play-stir-prehensile.h5 into per-camera DC-AE latents.
+#     python -m data_prep.preprocess_latents --config <this file>
+
+source: data/converted_h5/play_stir_prehensile/play-stir-prehensile.h5
+output: data/wm_latents/play_stir_prehensile
+image_size: 224
+batch_size: 64
+num_workers: 16
+device: cuda
+cameras:
+  top_camera:
+    checkpoint: checkpoints/autoencoder/stir_top.pt
+  wrist_camera:
+    checkpoint: checkpoints/autoencoder/stir_wrist.pt
