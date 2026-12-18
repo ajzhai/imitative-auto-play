@@ -3,7 +3,7 @@
 Code for the paper *Imitative Autonomous Play for Robotic World Model Data Collection*
 (Albert J. Zhai, Huang Huang, Yide Shentu, Philipp Wu).
 
-[Paper](TODO) · [Data](https://huggingface.co/datasets/ajzhai/imitative-auto-play-data) · [Checkpoints](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints)
+[Paper](https://arxiv.org/abs/2612.29261) · [Data](https://huggingface.co/datasets/ajzhai/imitative-auto-play-data) · [Checkpoints](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints)
 
 A small amount of human-teleoperated play trains an **imitative auto-play (IAP) policy**, a
 diffusion policy with no goal conditioning. The IAP policy then collects more play data on its own.
@@ -17,7 +17,7 @@ You need Linux, an NVIDIA GPU and [uv](https://docs.astral.sh/uv/). Run all comm
 repository root.
 
 ```bash
-git clone https://github.com/TODO/imitative-auto-play.git && cd imitative-auto-play
+git clone https://github.com/ajzhai/imitative-auto-play.git && cd imitative-auto-play
 uv sync                     # Python 3.11, PyTorch 2.12 (CUDA 13.0), MuJoCo 3.5.0
 source .venv/bin/activate
 ```
@@ -180,9 +180,10 @@ Real-robot auto-play collection is not part of this release; the Stir auto-play 
 
 ```bibtex
 @article{zhai2026imitative,
-  title  = {Imitative Autonomous Play for Robotic World Model Data Collection},
-  author = {Zhai, Albert J. and Huang, Huang and Shentu, Yide and Wu, Philipp},
-  year   = {2026}
+  title   = {Imitative Autonomous Play for Robotic World Model Data Collection},
+  author  = {Zhai, Albert J. and Huang, Huang and Shentu, Yide and Wu, Philipp},
+  journal = {arXiv preprint arXiv:2612.29261},
+  year    = {2026}
 }
 ```
 
