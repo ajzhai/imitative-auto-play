@@ -5,6 +5,8 @@ Code for the paper *Imitative Autonomous Play for Robotic World Model Data Colle
 
 [Paper](https://arxiv.org/abs/2612.29261) · [Data](https://huggingface.co/datasets/ajzhai/imitative-auto-play-data) · [Checkpoints](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints)
 
+![Overview: human-teleoperated play data trains a behavior cloning policy, which then collects imitative autonomous play data on its own; the human and autonomous play data together are used for world model learning.](assets/overview.png)
+
 A small amount of human-teleoperated play trains an **imitative auto-play (IAP) policy**, a
 diffusion policy with no goal conditioning. The IAP policy then collects more play data on its own.
 We train action-conditioned world models on human play alone or on human play plus auto-play. We
