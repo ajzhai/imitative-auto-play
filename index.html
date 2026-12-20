@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imitative Autonomous Play</title>
+  <meta name="description" content="Imitative Autonomous Play for Robotic World Model Data Collection: learning an autonomous play policy from a small amount of human-teleoperated play to collect world model training data.">
+  <meta property="og:title" content="Imitative Autonomous Play for Robotic World Model Data Collection">
+  <meta property="og:description" content="Learning an autonomous play policy from a small amount of human play to collect world model training data.">
+  <meta property="og:image" content="static/videos/pred/mug_pred.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&display=swap">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<main>
+
+  <header class="title-block">
+    <h1>Imitative Autonomous Play for Robotic World&nbsp;Model Data Collection</h1>
+    <p class="authors">
+      <span class="nw"><a href="https://ajzhai.github.io/">Albert J. Zhai</a><sup>1</sup></span><span class="sep"></span><span class="nw"><a href="https://qingh097.github.io/">Huang Huang</a><sup>2</sup></span><span class="sep"></span><span class="nw"><a href="https://fredshentu.github.io/">Yide Shentu</a><sup>3</sup></span><span class="sep"></span><span class="nw"><a href="https://wuphilipp.github.io/">Philipp Wu</a><sup>3</sup></span>
+    </p>
+    <p class="affiliations">
+      <span class="nw"><sup>1</sup>University of Illinois Urbana-Champaign</span><span class="sep"></span><span class="nw"><sup>2</sup>Stanford University</span><span class="sep"></span><span class="nw"><sup>3</sup>XDOF</span>
+    </p>
+    <nav class="links">
+      <a class="button" href="https://arxiv.org/abs/2612.29261">Paper</a>
+      <a class="button" href="https://github.com/ajzhai/imitative-auto-play">Code</a>
+      <a class="button" href="https://huggingface.co/datasets/ajzhai/imitative-auto-play-data">Data</a>
+      <a class="button" href="https://huggingface.co/ajzhai/imitative-auto-play-checkpoints">Checkpoints</a>
+    </nav>
+  </header>
+
+  <!-- overview:start -->
+  <figure class="overview"><div class="ov-inner">
+    <svg viewBox="-14 0 1169.6 258" role="img" aria-label="Overview: human-teleoperated play data trains a behavior cloning policy, which then collects imitative autonomous play data on its own; the human and autonomous play data together are used for world model learning." font-size="17" fill="#1d1f23" stroke-linecap="round">
+      <defs><marker id="ov-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d1f23"/></marker></defs>
+      <g stroke="#1d1f23" stroke-width="2">
+        <line x1="259" y1="134" x2="297" y2="134" marker-end="url(#ov-head)"/>
+        <line x1="372" y1="134" x2="410" y2="134" marker-end="url(#ov-head)"/>
+        <line x1="520.4" y1="134" x2="558.4" y2="134" marker-end="url(#ov-head)"/>
+        <line x1="826.4" y1="134" x2="864.4" y2="134" marker-end="url(#ov-head)"/>
+        <line x1="1000.3" y1="134" x2="1038.3" y2="134" marker-end="url(#ov-head)"/>
+        <polyline points="334.5,181.1 334.5,250 963,250 963,181.1" fill="none" marker-end="url(#ov-head)"/>
+      </g>
+      <rect x="1" y="1" width="248" height="230" rx="18" fill="#dceaf7" stroke="#1d1f23" stroke-width="2"/>
+      <text x="125" y="34" text-anchor="middle">Human-Teleoperated Play</text>
+      <rect x="13" y="50" width="224" height="168" rx="6" fill="#1d1f23" fill-opacity="0.08"/>
+      <svg x="306" y="95.9" width="57" height="76.1" viewBox="200.3 55.3 42.2 56.4"><image href="static/images/overview_icons.svg" width="869" height="154"/></svg>
+      <text x="334.5" y="48" text-anchor="middle">Interaction</text>
+      <text x="334.5" y="70" text-anchor="middle">Data</text>
+      <svg x="419" y="90.9" width="92.3" height="86.2" viewBox="310.4 53.9 68.4 63.8"><image href="static/images/overview_icons.svg" width="869" height="154"/></svg>
+      <text x="465.2" y="48" text-anchor="middle">Behavior</text>
+      <text x="465.2" y="70" text-anchor="middle">Cloning</text>
+      <rect x="568.4" y="1" width="248" height="230" rx="18" fill="#fde3cf" stroke="#1d1f23" stroke-width="2"/>
+      <text x="692.4" y="34" text-anchor="middle">Imitative Autonomous Play</text>
+      <rect x="580.4" y="50" width="224" height="168" rx="6" fill="#1d1f23" fill-opacity="0.08"/>
+      <svg x="873.4" y="95.9" width="117.9" height="76.1" viewBox="624.4 54.8 87.4 56.4"><image href="static/images/overview_icons.svg" width="869" height="154"/></svg>
+      <text x="932.3" y="48" text-anchor="middle">Interaction</text>
+      <text x="932.3" y="70" text-anchor="middle">Data</text>
+      <svg x="1047.3" y="86.7" width="94.3" height="94.6" viewBox="781.1 54.6 69.8 70.1"><image href="static/images/overview_icons.svg" width="869" height="154"/></svg>
+      <text x="1094.4" y="48" text-anchor="middle">World Model</text>
+      <text x="1094.4" y="70" text-anchor="middle">Learning</text>
+    </svg>
+    <video src="static/videos/overview/human.mp4" poster="static/videos/overview/human.jpg" style="left:2.309%;top:19.380%;width:19.152%;height:65.116%" autoplay muted loop playsinline preload="auto"></video>
+    <video src="static/videos/overview/auto.mp4" poster="static/videos/overview/auto.jpg" style="left:50.818%;top:19.380%;width:19.152%;height:65.116%" autoplay muted loop playsinline preload="auto"></video>
+  </div></figure>
+  <!-- overview:end -->
+
+  <section id="abstract">
+    <h2>Abstract</h2>
+    <p>
+      World models enable robots to predict the dynamics of their environment, opening up new avenues for
+      policy improvement and evaluation. One of the most important drivers for the accuracy of a world model
+      is its training data&mdash;a robust dynamics model requires training data that covers a diverse spectrum
+      of physical interactions. A viable method for acquiring such training data is collecting exploratory
+      &ldquo;play&rdquo; data through teleoperation. However, this is a costly approach due to the human labor
+      required. In this work, we investigate the possibility of learning an <em>autonomous</em> play policy
+      from a small amount of human-teleoperated play, using modern behavior cloning techniques. We measure the
+      training utility of the data collected by such imitative auto-play (IAP) policies and compare it to
+      teleoperated play data. The results show that IAP provides a promising pathway towards more efficient
+      data collection with reduced human involvement.
+    </p>
+  </section>
+
+  <section id="play">
+    <h2>Human play and auto-play</h2>
+    <p>
+      Human play is teleoperated by a person. Auto-play is collected by an IAP policy, a diffusion policy
+      trained without goals on 2 hours of human play (1 hour on the real robot), running on its own.
+      Each clip is 30&nbsp;seconds, shown in real time.
+    </p>
+    <div class="tabs" role="tablist" data-group="play">
+      <button role="tab" data-tab="mug" aria-selected="true">Mug</button>
+      <button role="tab" data-tab="bottle" aria-selected="false">Bottle</button>
+      <button role="tab" data-tab="sweep" aria-selected="false">Sweep</button>
+      <button role="tab" data-tab="stir" aria-selected="false">Stir (real robot)</button>
+    </div>
+
+    <div class="panel" role="tabpanel" data-group="play" data-tab="mug">
+      <figure>
+        <figcaption>Human play</figcaption>
+        <video src="static/videos/play/mug_human.mp4" poster="static/videos/play/mug_human.jpg" autoplay muted loop playsinline preload="auto"></video>
+      </figure>
+      <figure>
+        <figcaption>Auto-play</figcaption>
+        <video src="static/videos/play/mug_auto.mp4" poster="static/videos/play/mug_auto.jpg" autoplay muted loop playsinline preload="auto"></video>
+      </figure>
+      <p class="note">Cameras, left to right: top, left wrist, right wrist.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" data-group="play" data-tab="bottle" hidden>
+      <figure>
+        <figcaption>Human play</figcaption>
+        <video src="static/videos/play/bottle_human.mp4" poster="static/videos/play/bottle_human.jpg" muted loop playsinline preload="none"></video>
+      </figure>
+      <figure>
+        <figcaption>Auto-play</figcaption>
+        <video src="static/videos/play/bottle_auto.mp4" poster="static/videos/play/bottle_auto.jpg" muted loop playsinline preload="none"></video>
+      </figure>
+      <p class="note">Cameras, left to right: top, left wrist, right wrist.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" data-group="play" data-tab="sweep" hidden>
+      <figure>
+        <figcaption>Human play</figcaption>
+        <video src="static/videos/play/sweep_human.mp4" poster="static/videos/play/sweep_human.jpg" muted loop playsinline preload="none"></video>
+      </figure>
+      <figure>
+        <figcaption>Auto-play</figcaption>
+        <video src="static/videos/play/sweep_auto.mp4" poster="static/videos/play/sweep_auto.jpg" muted loop playsinline preload="none"></video>
+      </figure>
+      <p class="note">Cameras, left to right: top, left wrist, right wrist.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" data-group="play" data-tab="stir" hidden>
+      <figure>
+        <figcaption>Human play</figcaption>
+        <video src="static/videos/play/stir_human.mp4" poster="static/videos/play/stir_human.jpg" muted loop playsinline preload="none"></video>
+      </figure>
+      <figure>
+        <figcaption>Auto-play</figcaption>
+        <video src="static/videos/play/stir_auto.mp4" poster="static/videos/play/stir_auto.jpg" muted loop playsinline preload="none"></video>
+      </figure>
+      <p class="note">Cameras, left to right: top, wrist.</p>
+    </div>
+  </section>
+
+  <section id="predictions">
+    <h2>Impact of training data on world model predictions</h2>
+    <p>
+      We train action-conditioned world models on different mixes of human play and auto-play, and test them on
+      rollouts of a separate, task-focused policy. Given two frames and the robot&rsquo;s actions, each model predicts the
+      next 30 frames on its own (1&nbsp;s in simulation, 1.2&nbsp;s on the real robot). Columns are labeled by
+      training data: <em>Human 2h + Auto 2h</em> means 2 hours of human play plus 2 hours of auto-play. These are
+      the examples from Figs.&nbsp;3 and 7 of the paper.
+    </p>
+    <div class="tabs" role="tablist" data-group="pred">
+      <button role="tab" data-tab="mug" aria-selected="true">Mug</button>
+      <button role="tab" data-tab="bottle" aria-selected="false">Bottle</button>
+      <button role="tab" data-tab="sweep" aria-selected="false">Sweep</button>
+      <button role="tab" data-tab="stir" aria-selected="false">Stir (real robot)</button>
+    </div>
+    <div class="panel" role="tabpanel" data-group="pred" data-tab="mug">
+      <video src="static/videos/pred/mug_pred.mp4" poster="static/videos/pred/mug_pred.jpg" autoplay muted loop playsinline controls preload="auto"></video>
+    </div>
+    <div class="panel" role="tabpanel" data-group="pred" data-tab="bottle" hidden>
+      <video src="static/videos/pred/bottle_pred.mp4" poster="static/videos/pred/bottle_pred.jpg" muted loop playsinline controls preload="none"></video>
+    </div>
+    <div class="panel" role="tabpanel" data-group="pred" data-tab="sweep" hidden>
+      <video src="static/videos/pred/sweep_pred.mp4" poster="static/videos/pred/sweep_pred.jpg" muted loop playsinline controls preload="none"></video>
+    </div>
+    <div class="panel" role="tabpanel" data-group="pred" data-tab="stir" hidden>
+      <video src="static/videos/pred/stir_pred.mp4" poster="static/videos/pred/stir_pred.jpg" muted loop playsinline controls preload="none"></video>
+    </div>
+  </section>
+
+  <section id="analysis">
+    <h2>Play data analysis</h2>
+    <figure class="plot wide">
+      <div class="scroll"><img src="static/images/motion_vs_psnr.svg" alt="Scatter plots of normalized world model PSNR against object translation, object rotation, proprioceptive motion and hours of play data, for Mug, Bottle and Sweep, with and without auto-play. Correlations: r = 0.56, 0.67, 0.72 and 0.83." loading="lazy"></div>
+      <figcaption>
+        <strong>What makes play data useful?</strong> Total object motion, robot (proprioceptive) motion and
+        interaction time of each simulated play dataset, against the world model&rsquo;s prediction quality on
+        task-policy rollouts (PSNR, normalized by its mean). H: human play only; H+A: human play plus auto-play.
+        Every motion measure correlates with prediction quality, but total interaction time correlates most
+        strongly.
+      </figcaption>
+    </figure>
+    <figure class="plot narrow">
+      <img src="static/images/motion_over_time.svg" alt="Per-minute object translation and rotation over five minutes of auto-play rollout time for Mug, Bottle and Sweep. Bottle and Sweep decline over time; Mug stays roughly constant." loading="lazy">
+      <figcaption>
+        <strong>Does auto-play drift over time?</strong> Object motion per minute over the course of
+        5-minute auto-play rollouts. In Bottle and Sweep, object motion gradually decreases as the policy drifts
+        away from the states it was trained on, which motivates resetting the scene periodically during auto-play
+        collection.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="citation">
+    <h2>Citation</h2>
+<pre><code>@article{zhai2026imitative,
+  title   = {Imitative Autonomous Play for Robotic World Model Data Collection},
+  author  = {Zhai, Albert J. and Huang, Huang and Shentu, Yide and Wu, Philipp},
+  journal = {arXiv preprint arXiv:2612.29261},
+  year    = {2026}
+}</code></pre>
+  </section>
+
+</main>
+<script src="static/js/main.js"></script>
+</body>
+</html>
