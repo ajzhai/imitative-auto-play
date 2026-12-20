@@ -1,0 +1,51 @@
+[project]
+name = "imitative-auto-play"
+version = "0.1.0"
+description = "Code for 'Imitative Autonomous Play for Robotic World Model Data Collection'"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = "==3.11.*"
+dependencies = [
+    "torch==2.12.0",
+    "torchvision==0.27.0",
+    "numpy",
+    "scipy",
+    "einops",
+    "h5py",
+    "pyyaml",
+    "tqdm",
+    "wandb",
+    "diffusers",
+    "pillow",
+    "timm",
+    # mujoco is pinned: 3.5.0 is the renderer the data was made with; other versions shift
+    # near-plane / gripper clipping in the rendered images.
+    "mujoco==3.5.0",
+    "gymnasium>=1.3.0",
+    "mcap>=1.4.0",
+    "mcap-protobuf-support>=0.5.4",
+    "av>=18.1.0",
+    "imageio>=2.37.3",
+    "imageio-ffmpeg>=0.6.0",
+    "matplotlib>=3.11.0",
+    "lpips>=0.1.4",
+    "torchmetrics>=1.9.0",
+    "torch-fidelity>=0.4.0",
+]
+
+[project.optional-dependencies]
+# Only needed to convert raw sim recordings (output.mcap) to h5 with data_prep/mcap_to_hdf5.py.
+data-prep = ["decord==0.6.0"]
+
+[tool.uv]
+package = false  # a collection of scripts run from the repository root, not an installable package
+
+# PyTorch CUDA wheels live on PyTorch's own index. Change cu130 to match your driver if needed.
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }

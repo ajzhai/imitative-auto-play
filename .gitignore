@@ -1,0 +1,10 @@
+# downloaded data / checkpoints and everything the scripts write
+data/
+checkpoints/
+work_dirs/
+wandb/
+
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/

@@ -1,0 +1,60 @@
+# World model: Stir, Human 1h + Auto 1h.
+# batch_size is PER GPU: the paper run used 8 GPUs (8 x 8 = 64).
+#     torchrun --nproc_per_node=8 -m world_model.train --config <this file>
+# Released checkpoint (step 300000, EMA): checkpoints/world_model/stir_h1_a1.pt
+
+seed: 42
+data:
+  mixture_config: configs/data/stir_h1_a1.yaml
+  cameras: [top_camera, wrist_camera]
+  num_hist: 2
+  num_pred: 1
+  frameskip: 1
+  val_on_train: false
+  in_memory: false
+  action_keys: [action]
+  proprio_keys: [proprio]
+model:
+  visual_dim: 768
+  proprio_emb_dim: 64
+  action_cond_dim: 128
+  noise_emb_dim: 128
+  patch: 1
+  depth: 12
+  heads: 8
+  mlp_dim: 3072
+  dropout: 0.0
+  proprio_weight: 1.0
+  variant: ddim
+  timesteps: 1000
+  beta_schedule: sigmoid
+  snr_clip: 5.0
+  cum_snr_decay: 0.96
+  clip_noise: 6.0
+  stabilization_level: 15
+  prev_frame_noise_scale: 0.1
+  dyn_infer_steps: 4
+  sampling_strategy: terminal_only
+  last_frame_loss_only: true
+  noise_context_at_inference: true
+  normalize: true
+train:
+  batch_size: 8
+  lr: 0.0001
+  lr_min: 1.0e-06
+  lr_schedule: cosine
+  weight_decay: 1.0e-05
+  max_steps: 300000
+  grad_clip_norm: 1.0
+  amp: true
+  ema_decay: 0.999
+  num_workers: 8
+  log_freq: 50
+  val_freq: 5000
+  val_batches: 50
+  checkpoint_freq: 50000
+  checkpoint_dir: work_dirs/world_model/stir_h1_a1/checkpoints
+wandb:
+  project: imitative-auto-play
+  run_name: stir_h1_a1
+  mode: online

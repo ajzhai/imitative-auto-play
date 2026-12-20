@@ -1,0 +1,32 @@
+# Task-policy rollout test set (mug, Table 2): 500 held-out demo start states, one
+# 30-step task-policy chunk each, executed open-loop in MuJoCo.
+# The released copy is data/wm_eval/wm_eval_mug_k30_bc25k/ (MuJoCo EGL rendering is not
+# bit-reproducible, so a regenerated set differs very slightly).
+#     MUJOCO_GL=egl python -m sim.make_eval_set --config <this file>
+
+bc_checkpoint: checkpoints/policy/task_mug.pt
+mixture_config: configs/data/mug_demo.yaml
+rerendered_root: data/rerendered/sim_play_tasks_202609_demo/single_mug_play_demo
+split: val
+camera_map:
+  top_camera: top
+  left_wrist_camera: left
+  right_wrist_camera: right
+num_pairs: 500
+k: 30
+min_proprio_delta: 0.1
+num_context: 2
+min_object_delta: 0.01
+within_episode: stratified
+num_inference_steps: 16
+image_size: 224
+jpeg_quality: 95
+render_height: 480
+render_width: 640
+dataset_name: wm_eval_mug_k30_bc25k
+output_dir: work_dirs/eval_sets/wm_eval_mug_k30_bc25k
+store_scene_xml: true
+num_viz_pairs: 8
+mp4_fps: 30
+seed: 0
+device: cuda

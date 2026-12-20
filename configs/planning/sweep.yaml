@@ -1,0 +1,64 @@
+# Best-of-N planning on goal-reaching (sweep, Table 4): 256 task-policy action chunks per
+# episode, scored by the world model's predicted DC-AE latent distance to the goal.
+# 50 start/goal pairs 30 frames apart, 5 repeats (torch seeds 0-4).
+#     MUJOCO_GL=egl python -m planning.run_planning --config <this file> --repeats 5 \
+#         --wm-checkpoint checkpoints/world_model/sweep_h2_a4.pt --output-dir work_dirs/planning/sweep_h2_a4
+
+bc_checkpoint: checkpoints/policy/task_sweep.pt
+wm_checkpoint: checkpoints/world_model/sweep_h2_a4.pt
+reward_checkpoint: null
+rerendered_root: data/rerendered/sim_play_tasks_202609_demo/single_sweep_play_demo
+mixture_config: configs/data/sweep_demo.yaml
+ae_checkpoints:
+  top_camera: checkpoints/autoencoder/sim_top.pt
+  left_wrist_camera: checkpoints/autoencoder/sim_wrist.pt
+  right_wrist_camera: checkpoints/autoencoder/sim_wrist.pt
+camera_map:
+  top_camera: top
+  left_wrist_camera: left
+  right_wrist_camera: right
+eval_split: val
+min_k: 30
+max_k: 30
+min_proprio_delta: 0.1
+min_object_delta: 0.01
+filter_tries: 200
+object_z_max: 2.0
+n_exec: 30
+max_control_steps: 30
+num_inference_steps: 16
+num_episodes: 50
+render_height: 480
+render_width: 640
+jpeg_quality: 95
+latent_metric: true
+seed: 0
+output_dir: work_dirs/planning/sweep_h2_a4
+mp4_fps: 30
+launch_viser: false
+viser_port: 8090
+device: cuda
+planning:
+  horizon: 30
+  distance: latent
+  cost_agg: terminal
+  elite_reduce: best
+  pop_reseed: best
+  n_samples: 256
+  n_iters: 1
+  n_elites: 16
+  bc_population: true
+  bc_noise: 0.0
+  init_sigma: 0.05
+  init_sigma_left: 0.001
+  init_sigma_right: 0.02
+  sigma_floor: 0.0001
+  momentum: 0.0
+  smooth: 0.0
+  gripper_coherent: true
+  batch_size: 64
+  dyn_infer_steps: 4
+  stabilization_level: 5
+  wm_noise_context: false
+  save_intermediate: true
+  intermediate_fps: 10

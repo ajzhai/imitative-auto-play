@@ -1,0 +1,24 @@
+# Prediction quality on task-policy rollouts (Tables 2 and 5).
+# Pass the world model to score on the command line, e.g.
+#     python -m world_model.evaluate --config <this file> \
+#         --wm-checkpoint checkpoints/world_model/bottle_h2.pt --output-dir work_dirs/eval/task_rollouts/bottle_h2
+
+wm_checkpoint: checkpoints/world_model/bottle_h2.pt
+eval_h5: data/wm_eval/wm_eval_bottle_k30_bc25k/wm_eval_bottle_k30_bc25k.h5
+latents_dir: data/wm_eval/wm_eval_bottle_k30_bc25k/latents_dcae
+horizon: null
+num_pairs: null
+samples_per_pair: 1
+dyn_infer_steps: 4
+stabilization_level: 5
+noise_context_at_inference: false
+lpips_net: vgg
+batch_size: 16
+metric_chunk: 64
+seed: 0
+output_dir: work_dirs/eval/task_rollouts/bottle_h2
+compute_fid: true
+compute_fvd: true
+fvd_i3d_path: checkpoints/i3d_torchscript.pt
+fvd_clip_chunk: 4
+device: cuda
